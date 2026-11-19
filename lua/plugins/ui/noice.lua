@@ -6,7 +6,7 @@ local cmdline_view = {
 	},
 	size = {
 		height = "auto",
-		width = ("%s%%"):format(math.max(20, vim.o.columns - 14) / vim.o.columns * 100),
+		width = "80%"
 	},
 	border = {
 		style = "none",
@@ -37,6 +37,7 @@ return {
 			cmdline_popup = cmdline_view,
 			cmdline_input = cmdline_view,
 			confirm = cmdline_view,
+      mini = { position = { row = 0, col = -1 } }
 		},
 		cmdline = {
 			enabled = true,
