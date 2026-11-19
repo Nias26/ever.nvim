@@ -10,8 +10,7 @@ return {
 
     -- stylua: ignore
 		local colors = {
-			-- bg        = "#161616",
-      bg        = "NONE",
+			bg        = "#161616",
 			fg        = "#bbc2cf",
 			grey      = "#262626",
 			green     = "#42be65",
@@ -21,6 +20,16 @@ return {
 			cyan      = "#3ddbd9",
 			blue      = "#33b1ff",
 		}
+
+    local custom_theme = require("lualine.themes.auto")
+    for _, section in pairs({ "b", "c", "x", "y", "z" }) do
+      if custom_theme.normal and custom_theme.normal[section] then
+        custom_theme.normal[section].bg = "NONE"
+      end
+      if custom_theme.insert and custom_theme.insert[section] then
+        custom_theme.insert[section].bg = "NONE"
+      end
+    end
 
 		local conditions = {
 			buffer_not_empty = function()
@@ -43,7 +52,7 @@ return {
 			options = {
 				component_separators = " ",
 				section_separators = "",
-				theme = "auto",
+				theme = custom_theme,
 			},
 			sections = {
 				lualine_a = {
@@ -102,11 +111,11 @@ return {
 						symbols = false,
 						color = function()
 							if vim.bo.readonly then
-								return { bg = colors.bg, fg = colors.red }
+								return { fg = colors.red }
 							elseif vim.bo.modified then
-								return { bg = colors.bg, fg = colors.cyan }
+								return { fg = colors.cyan }
 							else
-								return { bg = colors.bg, fg = colors.fg }
+								return { fg = colors.fg }
 							end
 						end,
 						cond = conditions.buffer_not_empty,
@@ -123,7 +132,7 @@ return {
 							return string.format("(λ  #%s) ", branch)
 						end,
 						icon = "",
-						color = { bg = colors.bg, fg = colors.fg, gui = "bold" },
+						color = { fg = colors.fg, gui = "bold" },
 						cond = conditions.check_git_workspace,
 						padding = { left = 0, right = 1 },
 					},
@@ -132,15 +141,15 @@ return {
 					{
 						noice.api.status.mode.get,
 						cond = noice.api.status.mode.has,
-						color = { bg = colors.bg, fg = colors.red },
+						color = { fg = colors.red },
 						padding = 1,
 					},
 					{
 						noice.api.status.command.get,
 						cond = noice.api.status.command.has,
 						icon = "",
-						color = { bg = colors.bg, fg = colors.green },
-						padding = 1,
+						color = { fg = colors.green },
+						padding = { left = 1 },
 					},
 				},
 				lualine_y = {
@@ -150,8 +159,8 @@ return {
 								severity = vim.diagnostic.severity.WARN,
 							})
 						end,
-						color = { bg = colors.bg, fg = colors.violet },
-						padding = 0,
+						color = { fg = colors.violet },
+						padding = { left = 1 },
 					},
 					{
 						function()
@@ -159,18 +168,18 @@ return {
 								severity = vim.diagnostic.severity.ERROR,
 							})
 						end,
-						color = { bg = colors.bg, fg = colors.red },
-						padding = 0,
+						color = { fg = colors.red },
+						padding = { left = -1 },
 					},
 					{
 						"filetype",
 						icons_enabled = false,
-						color = { bg = colors.bg, fg = colors.fg },
-						padding = { left = 1 },
+						color = { fg = colors.fg },
+						padding = -1,
 					},
 					{
 						"location",
-						color = { bg = colors.bg, fg = colors.fg },
+						color = { fg = colors.fg },
 						padding = 0,
 					},
 				},
