@@ -8,6 +8,20 @@ return {
 		local lualine = require("lualine")
 		local noice = require("noice")
 
+    -- stylua: ignore
+		local colors = {
+			-- bg        = "#161616",
+      bg        = "NONE",
+			fg        = "#bbc2cf",
+			grey      = "#262626",
+			green     = "#42be65",
+			orange    = "#FF8800",
+			violet    = "#be95ff",
+			red       = "#ee5396",
+			cyan      = "#3ddbd9",
+			blue      = "#33b1ff",
+		}
+
 		local conditions = {
 			buffer_not_empty = function()
 				return vim.fn.empty(vim.fn.expand("%:t")) ~= 1
@@ -53,7 +67,32 @@ return {
 							}
 							return " " .. (labels[mode] or mode) .. " "
 						end,
-						padding = { left = 0, right = 0 },
+            color = function()
+							local mode = vim.api.nvim_get_mode().mode
+
+							local function _ctable(color)
+								return { bg = color, fg = "#161616", gui = "bold" }
+							end
+
+              local labels = {
+                n = _ctable("#82cfff"),
+                nt = _ctable("#82cfff"),
+                i = _ctable("#ff7eb6"),
+                ic = _ctable("#ff7eb6"),
+                v = _ctable("#be95ff"),
+                V = _ctable("#be95ff"),
+                ["\022"] = _ctable("#be95ff"),
+                o = _ctable("#ee5396"),
+                no = _ctable("#ee5396"),
+                s = _ctable("#ee5396"),
+                R = _ctable("#3ddbd9"),
+                c = _ctable("#42be65"),
+                t = _ctable("#33b1ff"),
+              }
+
+                return labels[mode] or _ctable(colors.bg)
+						end,
+						padding = 0,
 					},
 				},
 				lualine_b = {
@@ -63,9 +102,11 @@ return {
 						symbols = false,
 						color = function()
 							if vim.bo.readonly then
-								return { bg = "NONE", fg = "#ee5396" }
+								return { bg = colors.bg, fg = colors.red }
 							elseif vim.bo.modified then
-								return { bg = "NONE", fg = "#3ddbd9" }
+								return { bg = colors.bg, fg = colors.cyan }
+							else
+								return { bg = colors.bg, fg = colors.fg }
 							end
 						end,
 						cond = conditions.buffer_not_empty,
@@ -82,7 +123,7 @@ return {
 							return string.format("(λ  #%s) ", branch)
 						end,
 						icon = "",
-						color = { gui = "bold" },
+						color = { bg = colors.bg, fg = colors.fg, gui = "bold" },
 						cond = conditions.check_git_workspace,
 						padding = { left = 0, right = 1 },
 					},
@@ -91,14 +132,14 @@ return {
 					{
 						noice.api.status.mode.get,
 						cond = noice.api.status.mode.has,
-						color = { fg = "#ee5396" },
+						color = { bg = colors.bg, fg = colors.red },
 						padding = 1,
 					},
 					{
 						noice.api.status.command.get,
 						cond = noice.api.status.command.has,
 						icon = "",
-						color = { fg = "#42be95" },
+						color = { bg = colors.bg, fg = colors.green },
 						padding = 1,
 					},
 				},
@@ -109,7 +150,7 @@ return {
 								severity = vim.diagnostic.severity.WARN,
 							})
 						end,
-						color = { fg = "#be95ff" },
+						color = { bg = colors.bg, fg = colors.violet },
 						padding = 0,
 					},
 					{
@@ -118,16 +159,18 @@ return {
 								severity = vim.diagnostic.severity.ERROR,
 							})
 						end,
-						color = { fg = "#ee5396" },
+						color = { bg = colors.bg, fg = colors.red },
 						padding = 0,
 					},
 					{
 						"filetype",
 						icons_enabled = false,
+						color = { bg = colors.bg, fg = colors.fg },
 						padding = { left = 1 },
 					},
 					{
 						"location",
+						color = { bg = colors.bg, fg = colors.fg },
 						padding = 0,
 					},
 				},
