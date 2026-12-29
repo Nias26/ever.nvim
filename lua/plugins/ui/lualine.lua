@@ -29,6 +29,12 @@ return {
       if custom_theme.insert and custom_theme.insert[section] then
         custom_theme.insert[section].bg = "NONE"
       end
+      if custom_theme.visual and custom_theme.visual[section] then
+        custom_theme.visual[section].bg = "NONE"
+      end
+      if custom_theme.replace and custom_theme.replace[section] then
+        custom_theme.replace[section].bg = "NONE"
+      end
     end
 
 		local conditions = {
