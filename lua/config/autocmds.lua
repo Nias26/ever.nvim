@@ -123,9 +123,11 @@ vim.api.nvim_create_user_command("Grep", function(args)
 		vim.cmd(("silent vimgrep /%s/gj %s"):format(match, pattern))
 	else
 		local match = args.args:gsub("|", "\\|")
-		vim.cmd(("silent grep! -- %s"):format(vim.fn.shellescape(match, true)))
+		vim.cmd(("silent grep %s"):format(vim.fn.shellescape(match, true)))
 	end
-	vim.cmd("copen")
+  if #vim.fn.getqflist() > 0 then
+    vim.cmd("copen")
+  end
 end, {
 	nargs = "+",
 	bang = true,
